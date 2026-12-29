@@ -1,6 +1,6 @@
-# Vela — vitrine editável inspirada no OnlyFans
+# onlyfans demo — vitrine editável
 
-Aplicação estática em HTML, CSS e JavaScript, sem dependências de build. Os dados são salvos no `localStorage` do navegador.
+Aplicação estática em HTML, CSS e JavaScript, sem dependências de build. A interface segue o padrão visual do OnlyFans e os dados são salvos no `localStorage` do navegador. É uma demonstração não oficial.
 
 ## Funcionalidades
 

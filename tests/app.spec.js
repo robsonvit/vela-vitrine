@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('carrega a vitrine e filtra perfis', async ({ page }) => {
   await page.goto('./');
-  await expect(page).toHaveTitle(/vela/);
+  await expect(page).toHaveTitle(/onlyfans/i);
   await expect(page.locator('.profile-card')).toHaveCount(6);
   await page.locator('#profile-search').fill('Luna');
   await expect(page.locator('.profile-card')).toHaveCount(1);

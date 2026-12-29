@@ -2,7 +2,7 @@
   "name": "vela-vitrine",
   "version": "1.0.0",
   "private": true,
-  "description": "Vitrine estática editável inspirada no OnlyFans",
+  "description": "Demonstração estática editável no padrão OnlyFans",
   "scripts": {
     "test": "playwright test"
   },

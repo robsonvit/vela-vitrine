@@ -3,8 +3,8 @@ const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1494790108377-be9c29b29
 
 const DEFAULT_STATE = {
   site: {
-    name: "vela",
-    tagline: "Uma vitrine simples para apresentar seus perfis, valores e planos mensais — do seu jeito."
+    name: "onlyfans",
+    tagline: "Conheça criadores, veja os planos mensais e apoie quem você gosta."
   },
   theme: "light",
   gateway: {
@@ -64,8 +64,8 @@ const DEFAULT_STATE = {
       image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85",
       onlyfansUrl: "https://onlyfans.com/499078126/samantha_official",
       paymentUrl: "",
-      bio: "Conteúdo autoral e um espaço para Approximar você de mim.",
-      tags: ["Autoral", "Exclusive"],
+      bio: "Conteúdo autoral e um espaço para aproximar você de mim.",
+      tags: ["Autoral", "Exclusivo"],
       featured: false,
       isNew: false,
       active: true
@@ -79,7 +79,7 @@ const DEFAULT_STATE = {
       onlyfansUrl: "https://onlyfans.com/10188076/ellamaiofficial",
       paymentUrl: "",
       bio: "Momentos do dia a dia e conteúdos selecionados para assinantes.",
-      tags: ["Dia a dia", "Exclusive"],
+      tags: ["Dia a dia", "Exclusivo"],
       featured: false,
       isNew: true,
       active: true
@@ -92,8 +92,8 @@ const DEFAULT_STATE = {
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85",
       onlyfansUrl: "https://onlyfans.com/100183593",
       paymentUrl: "",
-      bio: "Um cantinho creativo para compartilhar o que inspira o dia.",
-      tags: ["Criatividade", "Exclusive"],
+      bio: "Um cantinho criativo para compartilhar o que inspira o dia.",
+      tags: ["Criatividade", "Exclusivo"],
       featured: false,
       isNew: false,
       active: true
@@ -107,12 +107,9 @@ const iconPaths = {
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-  "arrow-up-right": '<path d="M7 17 17 7M7 7h10v10"/>',
   "arrow-right": '<path d="M5 12h14M13 6l6 6-6 6"/>',
   sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-  "credit-card": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
   external: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
@@ -127,7 +124,8 @@ const iconPaths = {
   rotate: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   spark: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7Z"/>',
-  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  "credit-card": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
 };
 
 function icon(name, size = 18) {
@@ -201,7 +199,8 @@ function normalizeState(input) {
     favorites: Array.isArray(input.favorites) ? input.favorites.map(String) : [],
     subscriptions: Array.isArray(input.subscriptions) ? input.subscriptions : []
   };
-  normalized.site.name = String(normalized.site.name || "vela");
+  normalized.site.name = String(normalized.site.name || "onlyfans").trim();
+  if (normalized.site.name === "vela") normalized.site.name = "onlyfans";
   normalized.site.tagline = String(normalized.site.tagline || base.site.tagline);
   normalized.theme = normalized.theme === "dark" ? "dark" : "light";
   normalized.gateway.provider = normalized.gateway.provider === "bitpay" ? "bitpay" : "stripe";
@@ -243,40 +242,18 @@ function findProfile(id) {
   return state.profiles.find((profile) => profile.id === id);
 }
 
+function isSubscribed(id) {
+  return state.subscriptions.some((subscription) => subscription.profileId === id);
+}
+
 function showToast(message, type = "success") {
   const root = document.getElementById("toast-root");
   if (!root) return;
   const toast = document.createElement("div");
   toast.className = "toast";
-  toast.innerHTML = `${icon(type === "info" ? "info" : "check-circle")}<span>${escapeHtml(message)}</span>`;
+  toast.innerHTML = `<span>${icon(type === "info" ? "info" : "check-circle")}</span><span>${escapeHtml(message)}</span>`;
   root.appendChild(toast);
   window.setTimeout(() => toast.remove(), 3600);
-}
-
-function renderHero() {
-  const profiles = activeProfiles();
-  const visual = document.getElementById("hero-visual");
-  const stack = document.getElementById("avatar-stack");
-  const count = document.getElementById("hero-profile-count");
-  if (count) count.textContent = profiles.length;
-  if (stack) {
-    stack.innerHTML = profiles.slice(0, 4).map((profile) => `<img src="${escapeHtml(safeImage(profile.image))}" alt="" />`).join("");
-  }
-  if (!visual) return;
-  if (!profiles.length) {
-    visual.innerHTML = `<div class="hero-float">${icon("info")}<span>Adicione seu primeiro perfil</span></div>`;
-    return;
-  }
-  const cards = profiles.slice(0, 2).map((profile) => `
-    <div class="hero-card">
-      <img src="${escapeHtml(safeImage(profile.image))}" alt="${escapeHtml(profile.name)}" />
-      <div class="hero-card-info">
-        <div><strong>${escapeHtml(profile.name)}</strong><small>Plano mensal</small></div>
-        <span class="hero-card-price">${money(profile.price)}</span>
-      </div>
-    </div>`).join("");
-  const lowestPrice = Math.min(...profiles.map((profile) => profile.price));
-  visual.innerHTML = `${cards}<div class="hero-float">${icon("spark")}<span>Planos a partir de ${money(lowestPrice)}</span></div>`;
 }
 
 function profileCard(profile) {
@@ -287,15 +264,15 @@ function profileCard(profile) {
     profile.isNew ? '<span class="badge new">Novo</span>' : ""
   ].join("");
   return `
-    <article class="profile-card" data-action="open-profile" data-id="${escapeHtml(profile.id)}">
+    <article class="profile-card" data-action="open-profile" data-id="${escapeHtml(profile.id)}" tabindex="0" role="button" aria-label="Abrir perfil de ${escapeHtml(profile.name)}">
       <div class="card-image-wrap">
         <img src="${escapeHtml(safeImage(profile.image))}" alt="${escapeHtml(profile.name)} — perfil de demonstração" loading="lazy" />
         <div class="card-badges">${badges}</div>
-        <button class="favorite-button ${isFavorite ? "active" : ""}" type="button" data-action="toggle-favorite" data-id="${escapeHtml(profile.id)}" aria-label="${isFavorite ? "Remover" : "Adicionar"} ${escapeHtml(profile.name)} dos favoritos" title="Favoritar">${icon("heart", 16)}</button>
-        <a class="card-onlyfans" href="${escapeHtml(safeUrl(profile.onlyfansUrl, "https://onlyfans.com/"))}" target="_blank" rel="noopener noreferrer" data-action="external-link" aria-label="Abrir OnlyFans real de ${escapeHtml(profile.name)}" title="Abrir OnlyFans real">${icon("external", 15)}</a>
+        <button class="favorite-button ${isFavorite ? "active" : ""}" type="button" data-action="toggle-favorite" data-id="${escapeHtml(profile.id)}" aria-label="${isFavorite ? "Remover" : "Adicionar"} ${escapeHtml(profile.name)} dos favoritos" title="Favoritar">${icon("heart", 15)}</button>
+        <a class="card-onlyfans" href="${escapeHtml(safeUrl(profile.onlyfansUrl, "https://onlyfans.com/"))}" target="_blank" rel="noopener noreferrer" data-action="external-link" aria-label="Abrir OnlyFans real de ${escapeHtml(profile.name)}" title="Abrir OnlyFans real">${icon("external", 14)}</a>
       </div>
       <div class="card-content">
-        <div class="card-title-row"><h3>${escapeHtml(profile.name)}</h3><span class="verified" title="Perfil verificado na demo">${icon("check-circle", 17)}</span></div>
+        <div class="card-title-row"><h3>${escapeHtml(profile.name)}</h3><span class="verified" title="Perfil verificado na demo">${icon("check-circle", 16)}</span></div>
         <p class="card-handle">${escapeHtml(profile.handle || "@perfil")}</p>
         <div class="card-bottom">
           <div class="card-price"><small>ASSINATURA MENSAL</small><strong>${money(profile.price)} <span>/ mês</span></strong></div>
@@ -311,7 +288,10 @@ function renderProfiles() {
   const query = ui.query.trim().toLocaleLowerCase("pt-BR");
   const profiles = activeProfiles().filter((profile) => {
     const matchesQuery = !query || [profile.name, profile.handle, ...profile.tags].join(" ").toLocaleLowerCase("pt-BR").includes(query);
-    const matchesFilter = ui.filter === "all" || (ui.filter === "featured" && profile.featured) || (ui.filter === "new" && profile.isNew);
+    const matchesFilter = ui.filter === "all"
+      || (ui.filter === "featured" && profile.featured)
+      || (ui.filter === "new" && profile.isNew)
+      || (ui.filter === "favorites" && state.favorites.includes(profile.id));
     return matchesQuery && matchesFilter;
   });
   grid.innerHTML = profiles.map(profileCard).join("");
@@ -330,8 +310,8 @@ function renderAll() {
   const footerBrandName = document.getElementById("footer-brand-name");
   if (brandName) brandName.textContent = state.site.name;
   if (footerBrandName) footerBrandName.textContent = state.site.name;
-  document.title = `${state.site.name} — Vitrine de criadores`;
-  const tagline = document.querySelector(".hero-copy > p");
+  document.title = `${state.site.name} — Descobrir criadores`;
+  const tagline = document.querySelector("[data-site-tagline]");
   if (tagline) tagline.textContent = state.site.tagline;
   const year = document.getElementById("footer-year");
   if (year) year.textContent = new Date().getFullYear();
@@ -339,7 +319,6 @@ function renderAll() {
   if (subscriptionCount) subscriptionCount.textContent = state.subscriptions.length;
   const themeButton = document.querySelector("[data-action='toggle-theme']");
   if (themeButton) themeButton.innerHTML = icon(state.theme === "dark" ? "sun" : "moon");
-  renderHero();
   renderProfiles();
 }
 
@@ -373,22 +352,29 @@ function modalHeader(title, subtitle = "") {
 function openProfile(id) {
   const profile = findProfile(id);
   if (!profile || !profile.active) return;
+  const subscribed = isSubscribed(profile.id);
+  const postLabels = ["Foto exclusiva", "Vídeo exclusivo", "Conteúdo exclusivo"];
   openModal(`
-    ${modalHeader("Perfil em destaque")}
-    <div class="modal-body">
-      <img class="profile-modal-image" src="${escapeHtml(safeImage(profile.image))}" alt="${escapeHtml(profile.name)}" />
-      <div class="profile-modal-heading">
-        <div><h2>${escapeHtml(profile.name)} <span class="verified">${icon("check-circle", 19)}</span></h2><p>${escapeHtml(profile.handle || "@perfil")}</p></div>
-        <span class="badge featured">18+</span>
+    ${modalHeader("Perfil do criador", "Visualização da demonstração")}
+    <div class="modal-body profile-detail">
+      <div class="profile-cover"><img src="${escapeHtml(safeImage(profile.image))}" alt="" /></div>
+      <div class="profile-identity">
+        <img class="profile-avatar" src="${escapeHtml(safeImage(profile.image))}" alt="Foto de ${escapeHtml(profile.name)}" />
+        <div class="profile-identity-copy"><h2>${escapeHtml(profile.name)} <span class="verified">${icon("check-circle", 18)}</span></h2><p>${escapeHtml(profile.handle || "@perfil")}</p></div>
+        <span class="badge">18+</span>
       </div>
-      <p class="profile-modal-bio">${escapeHtml(profile.bio || "Perfil de demonstração editável no modo desenvolvedor.")}</p>
+      <p class="profile-detail-bio">${escapeHtml(profile.bio || "Perfil de demonstração editável no modo desenvolvedor.")}</p>
       <div class="tag-list">${profile.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>
       <div class="plan-box">
-        <div class="plan-box-top"><div><small>PLANO MENSAL</small><strong>${money(profile.price)} <span>/ mês</span></strong></div><span class="badge">Mensal</span></div>
-        <button class="button button-primary button-full" type="button" data-action="start-plan" data-id="${escapeHtml(profile.id)}">Assinar este plano ${icon("arrow-right", 16)}</button>
+        <div class="plan-box-top"><div><small>PLANO MENSAL</small><strong>${money(profile.price)} <span>/ mês</span></strong></div><span class="badge">${subscribed ? "Assinado" : "Mensal"}</span></div>
+        <button class="button button-primary button-full" type="button" data-action="start-plan" data-id="${escapeHtml(profile.id)}">${subscribed ? "Ver assinatura" : "Assinar este plano"} ${icon("arrow-right", 16)}</button>
         <p class="plan-note">${state.gateway.paymentUrl || profile.paymentUrl ? `Pagamento configurado via ${gatewayName()}.` : "Modo demonstração: nenhum cartão será cobrado."}</p>
       </div>
-      <a class="external-profile-link" href="${escapeHtml(safeUrl(profile.onlyfansUrl, "https://onlyfans.com/"))}" target="_blank" rel="noopener noreferrer" data-action="external-link">Abrir perfil real no OnlyFans ${icon("external", 15)}</a>
+      <a class="external-profile-link" href="${escapeHtml(safeUrl(profile.onlyfansUrl, "https://onlyfans.com/"))}" target="_blank" rel="noopener noreferrer" data-action="external-link">Abrir perfil real no OnlyFans ${icon("external", 14)}</a>
+      <section class="recent-posts">
+        <div class="recent-posts-heading"><h3>Publicações recentes</h3><span>Conteúdo exclusivo</span></div>
+        <div class="post-grid">${postLabels.map((label, index) => `<button class="post-card" type="button" data-action="locked-content" aria-label="${label} de ${escapeHtml(profile.name)}"><img src="${escapeHtml(safeImage(profile.image))}" alt="" style="object-position:${index === 1 ? "center 25%" : index === 2 ? "center 75%" : "center"}" loading="lazy" /><span class="post-lock">${icon("lock", 19)}${label}</span></button>`).join("")}</div>
+      </section>
     </div>`, true);
 }
 
@@ -443,7 +429,7 @@ function openSubscriptions() {
         </div>`).join("")}</div>
       <p class="dev-footnote">Estes registros são simulações locais. Pagamentos reais ficam no painel do gateway configurado.</p>
     </div>` : `
-    <div class="modal-body"><div class="empty-state"><span>${icon("credit-card", 22)}</span><h3>Você ainda não tem planos</h3><p>Escolha um perfil e experimente o checkout de demonstração.</p><button class="button button-primary button-small" type="button" data-action="close-modal">Explorar perfis</button></div></div>`;
+    <div class="modal-body"><div class="empty-state"><span>${icon("credit-card", 22)}</span><h3>Você ainda não tem planos</h3><p>Escolha um perfil e experimente o checkout de demonstração.</p><button class="button button-primary button-small" type="button" data-action="explore">Explorar perfis</button></div></div>`;
   openModal(`${modalHeader("Meus planos", "Acompanhe as simulações feitas neste navegador.")}${content}`);
 }
 
@@ -576,7 +562,7 @@ function saveProfileEditor(form) {
 
 function saveSiteSettings(form) {
   const data = new FormData(form);
-  state.site.name = String(data.get("siteName") || "").trim() || "vela";
+  state.site.name = String(data.get("siteName") || "").trim() || "onlyfans";
   state.site.tagline = String(data.get("tagline") || "").trim() || DEFAULT_STATE.site.tagline;
   state.gateway.provider = data.get("provider") === "bitpay" ? "bitpay" : "stripe";
   state.gateway.paymentUrl = safeUrl(String(data.get("paymentUrl") || ""), "");
@@ -623,7 +609,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `vela-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `onlyfans-backup-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -706,11 +692,12 @@ document.addEventListener("click", (event) => {
   const action = actionElement.dataset.action;
   const id = actionElement.dataset.id;
   if (action === "external-link") return;
-  if (["home", "explore", "how-it-works"].includes(action)) event.preventDefault();
+  if (["home", "explore", "how-it-works", "open-creators"].includes(action)) event.preventDefault();
   switch (action) {
     case "home":
       closeModal(); closeDev(); window.scrollTo({ top: 0, behavior: "smooth" }); break;
-    case "explore": scrollToSection("discover"); break;
+    case "explore":
+    case "open-creators": scrollToSection("discover"); break;
     case "how-it-works": scrollToSection("how-it-works"); break;
     case "toggle-theme":
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -720,10 +707,15 @@ document.addEventListener("click", (event) => {
     case "close-modal": closeModal(); break;
     case "open-subscriptions": openSubscriptions(); break;
     case "filter": ui.filter = actionElement.dataset.filter; renderProfiles(); break;
-    case "clear-filters": ui.query = ""; ui.filter = "all"; document.getElementById("profile-search").value = ""; renderProfiles(); break;
+    case "clear-filters":
+      ui.query = ""; ui.filter = "all";
+      const searchInput = document.getElementById("profile-search");
+      if (searchInput) searchInput.value = "";
+      renderProfiles(); break;
     case "open-profile": openProfile(id); break;
     case "toggle-favorite": toggleFavorite(id); break;
     case "start-plan": openCheckout(id); break;
+    case "locked-content": showToast("Assine o plano para desbloquear este conteúdo na demonstração.", "info"); break;
     case "add-profile": openProfileEditor(); break;
     case "edit-profile": openProfileEditor(id); break;
     case "toggle-profile": toggleProfile(id); break;
@@ -781,6 +773,11 @@ document.addEventListener("change", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target.classList?.contains("profile-card")) {
+    event.preventDefault();
+    openProfile(event.target.dataset.id);
+    return;
+  }
   if (event.key !== "Escape") return;
   if (document.querySelector(".modal-overlay")) closeModal();
   else if (document.querySelector(".dev-overlay")) closeDev();

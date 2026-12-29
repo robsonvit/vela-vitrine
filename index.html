@@ -3,129 +3,96 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111a2e" />
-    <meta name="description" content="Vela — uma vitrine editável de criadores, com planos mensais e links para OnlyFans." />
-    <title>Vela — Vitrine de criadores</title>
+    <meta name="theme-color" content="#00aff0" />
+    <meta name="description" content="Demonstração inspirada no OnlyFans, com criadores, planos mensais e modo desenvolvedor." />
+    <title>onlyfans — Descobrir criadores</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="site-shell">
-      <header class="topbar">
-        <a class="brand" href="#" data-action="home" aria-label="Início">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span id="brand-name">vela</span>
-          <span class="brand-dot">•</span>
-        </a>
-        <nav class="main-nav" aria-label="Navegação principal">
-          <a href="#discover" data-action="explore">Descobrir</a>
-          <a href="#how-it-works" data-action="how-it-works">Como funciona</a>
-          <button type="button" data-action="open-subscriptions">Meus planos <span id="subscription-count" class="nav-count">0</span></button>
-        </nav>
-        <div class="topbar-actions">
-          <button class="icon-button" type="button" data-action="toggle-theme" aria-label="Alternar tema" title="Alternar tema">
-            <span data-icon="moon"></span>
-          </button>
-          <button class="button button-dark button-small" type="button" data-action="open-dev">
-            <span data-icon="code"></span> Modo desenvolvedor
-          </button>
+      <header class="of-header">
+        <div class="of-header-inner">
+          <a class="of-brand" href="#" data-action="home" aria-label="Início">
+            <svg class="of-logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M27.8 4.2c-5.1-.8-10.4.7-14.5 3.6C8.7 11.5 5.4 16.1 4.1 21.7c-.5 2.1.4 4.2 2.2 5.1 2.1 1 4.5.2 5.8-1.5 3.1-4.1 4.2-9.1 3.4-13.8-.1-.7.7-1.1 1.3-.7 2.7 1.8 4.8 4.8 5.7 8.1.5 1.8 2.1 2.8 3.8 2.4 2.2-.5 3.5-2.6 3.1-4.8-.9-5.5-3.8-10.4-8.1-13.3 3.5.2 6.9-.7 9.5-2.6.7-.5.8-1.4.3-2-.5-.7-1.4-.9-2.1-.5Z" fill="currentColor"/><path d="M8.5 25.5c2.7-5.8 6.4-10.3 11.5-13.4" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span id="brand-name">onlyfans</span>
+            <span class="of-demo-badge">demo</span>
+          </a>
+          <nav class="of-nav" aria-label="Navegação principal">
+            <button type="button" data-action="explore">Descobrir</button>
+            <button type="button" data-action="open-creators">Criadores</button>
+            <button type="button" data-action="open-subscriptions">Meus planos <span id="subscription-count" class="nav-count">0</span></button>
+          </nav>
+          <div class="of-header-actions">
+            <button class="of-icon-button" type="button" data-action="toggle-theme" aria-label="Alternar tema" title="Alternar tema"><span data-icon="moon"></span></button>
+            <a class="of-text-button" href="https://onlyfans.com/login" target="_blank" rel="noopener noreferrer">Entrar</a>
+            <a class="of-signup-button" href="https://onlyfans.com/signup" target="_blank" rel="noopener noreferrer">Criar conta</a>
+            <button class="of-dev-button" type="button" data-action="open-dev"><span data-icon="code"></span><span class="dev-button-label">Modo desenvolvedor</span></button>
+          </div>
         </div>
       </header>
 
       <main>
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> CURADORIA DE CRIADORES <span class="eyebrow-separator">•</span> 18+</div>
-            <h1 id="hero-title">Descubra pessoas.<br /><span>Apoie criadores.</span></h1>
-            <p>Uma vitrine simples para apresentar seus perfis, valores e planos mensais — do seu jeito.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#discover" data-action="explore">Explorar perfis <span data-icon="arrow-up-right"></span></a>
-              <button class="button button-ghost-light" type="button" data-action="open-dev"><span data-icon="sliders"></span> Personalizar vitrine</button>
-            </div>
-            <div class="hero-proof">
-              <div class="avatar-stack" id="avatar-stack" aria-hidden="true"></div>
-              <span><strong id="hero-profile-count">6</strong> criadores para conhecer</span>
-            </div>
-          </div>
-          <div class="hero-visual" id="hero-visual" aria-label="Prévia de perfis"></div>
-          <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-          <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-        </section>
-
         <section class="discover-section" id="discover" aria-labelledby="discover-title">
-          <div class="section-heading">
+          <div class="discover-heading">
             <div>
-              <span class="section-kicker">EXPLORE A VITRINE</span>
-              <h2 id="discover-title">Perfis em destaque</h2>
-              <p>Encontre um perfil e conheça os planos disponíveis.</p>
+              <span class="of-kicker">EXPLORE A VITRINE</span>
+              <h1 id="discover-title">Encontre seu próximo favorito</h1>
+              <p data-site-tagline>Conheça criadores, veja os planos mensais e apoie quem você gosta.</p>
             </div>
             <span class="result-count" id="result-count"></span>
           </div>
-          <div class="discover-toolbar">
-            <label class="search-box">
-              <span data-icon="search"></span>
-              <input id="profile-search" type="search" placeholder="Busque por nome ou interesse..." autocomplete="off" />
-            </label>
-            <div class="filter-chips" role="group" aria-label="Filtrar perfis">
-              <button class="chip active" type="button" data-action="filter" data-filter="all">Todos</button>
-              <button class="chip" type="button" data-action="filter" data-filter="featured">Em destaque</button>
-              <button class="chip" type="button" data-action="filter" data-filter="new">Novos</button>
+
+          <div class="discover-layout">
+            <aside class="filter-sidebar" aria-label="Filtros de perfis">
+              <label class="of-search">
+                <span data-icon="search"></span>
+                <input id="profile-search" type="search" placeholder="Buscar criadores..." autocomplete="off" />
+              </label>
+              <div class="filter-group">
+                <h2>Filtrar por</h2>
+                <div class="filter-chips" role="group" aria-label="Filtrar perfis">
+                  <button class="chip active" type="button" data-action="filter" data-filter="all">Todos os perfis</button>
+                  <button class="chip" type="button" data-action="filter" data-filter="featured">Em destaque</button>
+                  <button class="chip" type="button" data-action="filter" data-filter="new">Novos</button>
+                  <button class="chip" type="button" data-action="filter" data-filter="favorites">Favoritos</button>
+                </div>
+              </div>
+              <div class="sidebar-note"><span data-icon="shield"></span><p><strong>Conteúdo 18+</strong>Esta é uma demonstração. Perfis e conteúdos são editáveis.</p></div>
+            </aside>
+
+            <div class="profiles-area">
+              <div class="profiles-toolbar"><span>Perfis disponíveis</span><span class="toolbar-hint">Clique em um perfil para ver os detalhes</span></div>
+              <div class="profile-grid" id="profile-grid"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <span data-icon="search"></span>
+                <h3>Nenhum perfil encontrado</h3>
+                <p>Tente outro nome ou limpe os filtros.</p>
+                <button class="button button-secondary button-small" type="button" data-action="clear-filters">Limpar filtros</button>
+              </div>
             </div>
-          </div>
-          <div class="profile-grid" id="profile-grid"></div>
-          <div class="empty-state" id="empty-state" hidden>
-            <span data-icon="search"></span>
-            <h3>Nenhum perfil encontrado</h3>
-            <p>Tente outro nome ou limpe os filtros.</p>
-            <button class="button button-secondary button-small" type="button" data-action="clear-filters">Limpar filtros</button>
           </div>
         </section>
 
-        <section class="how-section" id="how-it-works" aria-labelledby="how-title">
-          <div class="section-heading how-heading">
-            <div>
-              <span class="section-kicker">SIMPLES DO INÍCIO AO FIM</span>
-              <h2 id="how-title">Sua vitrine, sem complicação</h2>
-            </div>
-          </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <span class="feature-icon" data-icon="users"></span>
-              <span class="feature-number">01</span>
-              <h3>Perfis no seu ritmo</h3>
-              <p>Adicione nomes, fotos, bios e links reais do OnlyFans em poucos cliques.</p>
-            </article>
-            <article class="feature-card featured-feature">
-              <span class="feature-icon" data-icon="credit-card"></span>
-              <span class="feature-number">02</span>
-              <h3>Planos mensais</h3>
-              <p>Configure preços e links de pagamento. O checkout de demonstração funciona sem cadastro.</p>
-            </article>
-            <article class="feature-card">
-              <span class="feature-icon" data-icon="shield"></span>
-              <span class="feature-number">03</span>
-              <h3>Seus dados, seu controle</h3>
-              <p>As alterações ficam salvas neste navegador e podem ser exportadas em um backup JSON.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="dev-cta">
+        <section class="of-promo" id="how-it-works" aria-labelledby="promo-title">
           <div>
-            <span class="section-kicker">FEITO PARA EDITAR</span>
-            <h2>Quer deixar com a sua cara?</h2>
-            <p>Abra o modo desenvolvedor e transforme esta demo na sua vitrine.</p>
+            <span class="of-kicker">FEITO PARA VOCÊ EDITAR</span>
+            <h2 id="promo-title">Sua vitrine, no seu ritmo.</h2>
+            <p>Adicione perfis, troque fotos, defina preços e configure o pagamento mensal.</p>
           </div>
-          <button class="button button-light" type="button" data-action="open-dev">Configurar agora <span data-icon="arrow-right"></span></button>
+          <button class="button button-light" type="button" data-action="open-dev"><span data-icon="sliders"></span> Abrir modo desenvolvedor</button>
         </section>
       </main>
 
-      <footer class="footer">
-        <div class="footer-brand"><span class="brand-mark small" aria-hidden="true"><span></span><span></span><span></span></span><strong id="footer-brand-name">vela</strong></div>
-        <p>Vitrine de demonstração inspirada no OnlyFans. Perfis fictícios; links externos são exemplos editáveis.</p>
-        <div class="footer-meta"><span>Conteúdo para maiores de 18 anos</span><span>•</span><span id="footer-year"></span></div>
+      <footer class="of-footer">
+        <div class="footer-top">
+          <a class="footer-brand" href="#" data-action="home"><span class="footer-logo-dot"></span><strong id="footer-brand-name">onlyfans</strong></a>
+          <div class="footer-links"><a href="https://onlyfans.com/" target="_blank" rel="noopener noreferrer">OnlyFans real</a><a href="https://onlyfans.com/legal" target="_blank" rel="noopener noreferrer">Legal</a><a href="https://onlyfans.com/help" target="_blank" rel="noopener noreferrer">Ajuda</a></div>
+        </div>
+        <p>Demonstração não oficial inspirada no OnlyFans. Perfis iniciais fictícios; os links externos são exemplos editáveis. Conteúdo para maiores de 18 anos.</p>
+        <div class="footer-meta"><span>Feito para demonstração</span><span>•</span><span id="footer-year"></span></div>
       </footer>
     </div>
 
