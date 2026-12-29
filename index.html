@@ -4,102 +4,65 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#00aff0" />
-    <meta name="description" content="Demonstração inspirada no OnlyFans, com criadores, planos mensais e modo desenvolvedor." />
-    <title>onlyfans — Descobrir criadores</title>
+    <meta name="description" content="Demonstração não oficial inspirada no OnlyFans, com perfil editável, criadores reais e assinaturas mensais." />
+    <title>onlyfans — Meu perfil</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="site-shell">
-      <header class="of-header">
-        <div class="of-header-inner">
-          <a class="of-brand" href="#" data-action="home" aria-label="Início">
-            <svg class="of-logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M27.8 4.2c-5.1-.8-10.4.7-14.5 3.6C8.7 11.5 5.4 16.1 4.1 21.7c-.5 2.1.4 4.2 2.2 5.1 2.1 1 4.5.2 5.8-1.5 3.1-4.1 4.2-9.1 3.4-13.8-.1-.7.7-1.1 1.3-.7 2.7 1.8 4.8 4.8 5.7 8.1.5 1.8 2.1 2.8 3.8 2.4 2.2-.5 3.5-2.6 3.1-4.8-.9-5.5-3.8-10.4-8.1-13.3 3.5.2 6.9-.7 9.5-2.6.7-.5.8-1.4.3-2-.5-.7-1.4-.9-2.1-.5Z" fill="currentColor"/><path d="M8.5 25.5c2.7-5.8 6.4-10.3 11.5-13.4" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <span id="brand-name">onlyfans</span>
-            <span class="of-demo-badge">demo</span>
-          </a>
-          <nav class="of-nav" aria-label="Navegação principal">
-            <button type="button" data-action="explore">Descobrir</button>
-            <button type="button" data-action="open-creators">Criadores</button>
-            <button type="button" data-action="open-subscriptions">Meus planos <span id="subscription-count" class="nav-count">0</span></button>
-          </nav>
-          <div class="of-header-actions">
-            <button class="of-icon-button" type="button" data-action="toggle-theme" aria-label="Alternar tema" title="Alternar tema"><span data-icon="moon"></span></button>
-            <a class="of-text-button" href="https://onlyfans.com/login" target="_blank" rel="noopener noreferrer">Entrar</a>
-            <a class="of-signup-button" href="https://onlyfans.com/signup" target="_blank" rel="noopener noreferrer">Criar conta</a>
-            <button class="of-dev-button" type="button" data-action="open-dev"><span data-icon="code"></span><span class="dev-button-label">Modo desenvolvedor</span></button>
-          </div>
-        </div>
-      </header>
+    <div class="cookie-bar" id="cookie-bar">
+      <div class="cookie-copy">
+        <span data-icon="shield" data-icon-size="16"></span>
+        <span>We use cookies to run this website. See our <a href="https://onlyfans.com/legal" target="_blank" rel="noopener noreferrer">Cookie Notice</a>.</span>
+      </div>
+      <div class="cookie-actions">
+        <button class="cookie-necessary" type="button" data-action="accept-cookies">ONLY NECESSARY COOKIES</button>
+        <button class="cookie-accept" type="button" data-action="accept-cookies">ACCEPT ALL</button>
+      </div>
+    </div>
 
-      <main>
-        <section class="discover-section" id="discover" aria-labelledby="discover-title">
+    <div class="of-layout">
+      <aside class="of-sidebar" aria-label="Navegação">
+        <a class="side-brand" href="#" data-action="my-profile" aria-label="Meu perfil"><span data-brand-name>onlyfans</span><small>18+</small></a>
+        <nav class="side-nav-list">
+          <button class="side-nav icon-only" type="button" data-action="my-profile" aria-label="Meu perfil" title="Meu perfil"><span data-icon="user"></span></button>
+          <button class="side-nav" type="button" data-action="home"><span data-icon="home"></span><span>Página inicial</span></button>
+          <button class="side-nav" type="button" data-action="open-more"><span data-icon="more"></span><span>Mais</span></button>
+          <button class="side-nav more-nav-item" type="button" data-action="discover"><span data-icon="search"></span><span>Descobrir</span></button>
+          <button class="side-nav more-nav-item" type="button" data-action="open-subscriptions"><span data-icon="credit-card"></span><span>Meus planos</span><span class="nav-count" id="subscription-count">0</span></button>
+          <button class="side-nav more-nav-item" type="button" data-action="open-dev"><span data-icon="code"></span><span>Modo desenvolvedor</span></button>
+          <button class="side-nav more-nav-item" type="button" data-action="toggle-theme"><span data-icon="moon" data-theme-icon></span><span>Alternar tema</span></button>
+        </nav>
+        <div class="side-note"><strong>18+</strong><span>Demonstração não oficial.<br />Conteúdo para maiores de idade.</span></div>
+      </aside>
+
+      <main class="of-main" id="of-main">
+        <section id="profile-view" aria-label="Perfil"></section>
+        <section class="discover-page" id="discover-view" aria-labelledby="discover-title" hidden>
           <div class="discover-heading">
-            <div>
-              <span class="of-kicker">EXPLORE A VITRINE</span>
-              <h1 id="discover-title">Encontre seu próximo favorito</h1>
-              <p data-site-tagline>Conheça criadores, veja os planos mensais e apoie quem você gosta.</p>
-            </div>
+            <div><span class="of-kicker">ONLYFANS REAL</span><h1 id="discover-title">Descobrir criadores</h1><p>Perfis reais com fotos do OnlyFans. O checkout usa o seu link global de pagamento.</p></div>
             <span class="result-count" id="result-count"></span>
           </div>
-
-          <div class="discover-layout">
-            <aside class="filter-sidebar" aria-label="Filtros de perfis">
-              <label class="of-search">
-                <span data-icon="search"></span>
-                <input id="profile-search" type="search" placeholder="Buscar criadores..." autocomplete="off" />
-              </label>
-              <div class="filter-group">
-                <h2>Filtrar por</h2>
-                <div class="filter-chips" role="group" aria-label="Filtrar perfis">
-                  <button class="chip active" type="button" data-action="filter" data-filter="all">Todos os perfis</button>
-                  <button class="chip" type="button" data-action="filter" data-filter="featured">Em destaque</button>
-                  <button class="chip" type="button" data-action="filter" data-filter="new">Novos</button>
-                  <button class="chip" type="button" data-action="filter" data-filter="favorites">Favoritos</button>
-                </div>
-              </div>
-              <div class="sidebar-note"><span data-icon="shield"></span><p><strong>Conteúdo 18+</strong>Esta é uma demonstração. Perfis e conteúdos são editáveis.</p></div>
-            </aside>
-
-            <div class="profiles-area">
-              <div class="profiles-toolbar"><span>Perfis disponíveis</span><span class="toolbar-hint">Clique em um perfil para ver os detalhes</span></div>
-              <div class="profile-grid" id="profile-grid"></div>
-              <div class="empty-state" id="empty-state" hidden>
-                <span data-icon="search"></span>
-                <h3>Nenhum perfil encontrado</h3>
-                <p>Tente outro nome ou limpe os filtros.</p>
-                <button class="button button-secondary button-small" type="button" data-action="clear-filters">Limpar filtros</button>
-              </div>
-            </div>
+          <label class="discover-search"><span data-icon="search"></span><input id="profile-search" type="search" placeholder="Buscar criadores..." autocomplete="off" /></label>
+          <div class="discover-filters" role="group" aria-label="Filtrar perfis">
+            <button class="chip active" type="button" data-action="filter" data-filter="all">Todos</button>
+            <button class="chip" type="button" data-action="filter" data-filter="favorites">Favoritos</button>
+            <button class="chip" type="button" data-action="filter" data-filter="real">OnlyFans real</button>
           </div>
-        </section>
-
-        <section class="of-promo" id="how-it-works" aria-labelledby="promo-title">
-          <div>
-            <span class="of-kicker">FEITO PARA VOCÊ EDITAR</span>
-            <h2 id="promo-title">Sua vitrine, no seu ritmo.</h2>
-            <p>Adicione perfis, troque fotos, defina preços e configure o pagamento mensal.</p>
-          </div>
-          <button class="button button-light" type="button" data-action="open-dev"><span data-icon="sliders"></span> Abrir modo desenvolvedor</button>
+          <div class="profile-grid" id="profile-grid"></div>
+          <div class="empty-state" id="empty-state" hidden><span data-icon="search"></span><h3>Nenhum perfil encontrado</h3><p>Tente outro nome ou limpe os filtros.</p><button class="button button-secondary button-small" type="button" data-action="clear-filters">Limpar filtros</button></div>
         </section>
       </main>
 
-      <footer class="of-footer">
-        <div class="footer-top">
-          <a class="footer-brand" href="#" data-action="home"><span class="footer-logo-dot"></span><strong id="footer-brand-name">onlyfans</strong></a>
-          <div class="footer-links"><a href="https://onlyfans.com/" target="_blank" rel="noopener noreferrer">OnlyFans real</a><a href="https://onlyfans.com/legal" target="_blank" rel="noopener noreferrer">Legal</a><a href="https://onlyfans.com/help" target="_blank" rel="noopener noreferrer">Ajuda</a></div>
-        </div>
-        <p>Demonstração não oficial inspirada no OnlyFans. Perfis iniciais fictícios; os links externos são exemplos editáveis. Conteúdo para maiores de 18 anos.</p>
-        <div class="footer-meta"><span>Feito para demonstração</span><span>•</span><span id="footer-year"></span></div>
-      </footer>
+      <aside class="of-right-rail" id="of-right-rail" aria-label="Assinatura"></aside>
     </div>
 
     <div id="modal-root"></div>
     <div id="dev-root"></div>
     <div id="toast-root" class="toast-root" aria-live="polite"></div>
-    <noscript>Ative o JavaScript para usar a vitrine e o modo desenvolvedor.</noscript>
+    <noscript>Ative o JavaScript para usar a demonstração e o modo desenvolvedor.</noscript>
     <script src="app.js"></script>
   </body>
 </html>
