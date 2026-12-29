@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('carrega a vitrine e filtra perfis', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page).toHaveTitle(/vela/);
   await expect(page.locator('.profile-card')).toHaveCount(6);
   await page.locator('#profile-search').fill('Luna');
@@ -10,7 +10,7 @@ test('carrega a vitrine e filtra perfis', async ({ page }) => {
 });
 
 test('edita perfil e mantém dados após recarregar', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.locator('[data-action="open-dev"]').first().click();
   await page.locator('[data-action="edit-profile"][data-id="luna"]').click();
   await page.locator('#profile-name').fill('Luna Editada');
@@ -22,7 +22,7 @@ test('edita perfil e mantém dados após recarregar', async ({ page }) => {
 });
 
 test('simula assinatura mensal e registra em Meus planos', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.locator('.profile-card').first().click();
   await page.locator('[data-action="start-plan"]').click();
   await page.locator('#checkout-name').fill('Cliente Teste');
@@ -34,7 +34,7 @@ test('simula assinatura mensal e registra em Meus planos', async ({ page }) => {
 });
 
 test('abre editor acima do painel de desenvolvedor', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.locator('[data-action="open-dev"]').first().click();
   await page.locator('[data-action="edit-profile"][data-id="luna"]').click();
   const modal = page.locator('.modal-overlay');
