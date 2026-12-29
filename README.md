@@ -15,13 +15,9 @@ Aplicação estática em HTML, CSS e JavaScript, sem dependências de build. Os 
 
 ## Publicação gratuita
 
-O projeto pode ser publicado no **GitHub Pages**, sem pagar domínio ou hospedagem. O endereço fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+A versão publicada está em **https://robsonvit.github.io/vela-vitrine/**, usando **GitHub Pages** sem pagar domínio ou hospedagem.
 
-Para publicar manualmente:
-
-1. Crie um repositório público no GitHub.
-2. Envie `index.html`, `styles.css`, `app.js` e este arquivo.
-3. Em **Settings → Pages**, selecione **Deploy from a branch → main → / (root)**.
+O workflow em `.github/workflows/pages.yml` publica automaticamente os arquivos estáticos a cada envio para `main`. Para publicar em outro repositório, crie um repositório público, envie os arquivos e ative **Settings → Pages → GitHub Actions**.
 
 ## Pagamento mensal e gateway
 
